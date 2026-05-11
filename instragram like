@@ -1,0 +1,153 @@
+...............................................................................................................
+//HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Like Card</title>
+
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <div class="card">
+        <i id="love" class="ri-heart-3-fill"></i>
+        <img src="https://i.pinimg.com/1200x/a2/bb/e1/a2bbe12e10d71da3dc6e268c125c5240.jpg" alt="Profile">
+        <h1>Vamiliya Stanford</h1>
+        
+    </div>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+.............................................................................................................................
+//CSS
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f0f0f; /* dark bg for contrast */
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    width: 280px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 🔥 hover effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.card h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #222;
+}
+ 
+ .card i {
+    font-size: 80px;
+    color: #e0245e;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+    
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+
+.bottom button{
+  padding: 12px 25px;
+  background-color: green;
+  color: white;
+  border-radius: 5px;
+  font-size: 18px;
+
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+}
+
+.bottom button:active{
+  scale: 0.95;
+}
+.card i{
+    pointer-events: none;
+}
+
+..................................................................................................................................................................
+//JS SCRIPT
+
+let card = document.querySelector(".card");
+let love = document.querySelector("#love");
+
+card.addEventListener("dblclick", () => {
+
+    // show heart
+    love.style.opacity = "1";
+
+    // heart pop + shake
+    love.animate([
+        { transform: "translate(-50%, -50%) scale(0.5) rotate(-10deg)" },
+        { transform: "translate(-50%, -50%) scale(1.2) rotate(10deg)" },
+        { transform: "translate(-50%, -50%) scale(1) rotate(-5deg)" },
+        { transform: "translate(-50%, -50%) scale(1.1) rotate(5deg)" },
+        { transform: "translate(-50%, -50%) scale(1) rotate(0deg)" }
+    ], {
+        duration: 500,
+        iterations: 1
+    });
+
+    // move upward + fade
+    love.animate([
+        {
+            top: "50%",
+            opacity: 1
+        },
+        {
+            top: "35%",
+            opacity: 0
+        }
+    ], {
+        duration: 1500,
+        fill: "forwards",
+
