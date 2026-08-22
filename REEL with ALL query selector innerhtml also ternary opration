@@ -1,0 +1,327 @@
+##HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL Queryselector innerHTML and childnodes making reel </title>
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+    <section>
+      <div class="allreels">
+        
+        
+       </div>
+      </div>
+    </section>
+  </main>
+    <script src="script.js"></script>
+
+</body>
+</html>
+=====================================================================================================================================================================================================================
+##css
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'helvetica neue';
+  color: white;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: black;
+}
+main {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to right bottom, rgb(26, 26, 26), rgb(30, 30, 30), black);
+  padding: 20px;
+}
+section { 
+  height: 100%; 
+  width: 400px; 
+  margin: 0 auto; 
+  border-radius: 10px;
+  background-color: black;
+  overflow: hidden; /* keeps the corner curve */
+}
+
+.allreels { 
+  height: 100%; 
+  width: 100%; 
+  overflow-y: auto; /* scrolling still works */
+  scroll-snap-type: y mandatory; 
+  scroll-behavior: smooth; 
+}
+
+.allreels::-webkit-scrollbar{
+  display: none
+}
+.reels{
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background-color: lightseagreen;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+ 
+}
+
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+}
+.reels .bottom{
+  width : 100%;
+  position :absolute;
+  padding : 30px 20px;
+  background : linear-gradient( rgba(0, 0, 0, 0),rgba(0, 0, 0, 0.993));
+  bottom : 0; 
+}
+.bottom .user{
+  display:flex;
+  align-items:center;
+  gap : 10px;
+  margin-bottom: 20px;
+}
+
+.bottom .user img {
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bottom .user h4 {
+  
+  font-size: 15px;
+  font-weight: 500;
+}
+.bottom .user button {
+  background-color: transparent;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid white;
+}
+
+.bottom>h3 {
+  
+  font-weight: 450;
+  font-size: 18px;
+}
+.right {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  position: absolute;
+  bottom: 20px;
+  width: 60px;
+  padding: 10px;
+  bottom: 150px;
+  right: 5px;
+  
+  
+}
+
+.right i {
+  
+  font-size: 26px;
+  cursor: pointer;
+  font-weight: 40;
+}
+===================================================================================================================================================================================================================
+##javascript
+let reels = [
+  {
+    username: "riya_sharma",
+    likeCount: 1240,
+    isLiked: false,
+    commentCount: 86,
+    shareCount: 42,
+    savedCount: 97,
+    isFollowed: false,
+    caption: "Just enjoying the little moments ✨",
+    video: "https://www.pexels.com/download/video/33192052/",
+    profile: "https://i.pinimg.com/736x/67/0c/62/670c62cf8c3106ef50c2906f8e0092bb.jpg",
+    image: ""
+  },
+  {
+    username: "ananya_here",
+    likeCount: 2870,
+    isLiked: true,
+    commentCount: 154,
+    shareCount: 96,
+    savedCount: 218,
+    isFollowed: true,
+    caption: "A day worth remembering 💕",
+    video: "https://www.pexels.com/download/video/4820384/",
+    profile: "https://i.pinimg.com/1200x/d2/1c/01/d21c019d19414ffd84ef85d50be96936.jpg",
+    image: ""
+  },
+  {
+    username: "priya_patel",
+    likeCount: 930,
+    isLiked: false,
+    commentCount: 47,
+    shareCount: 28,
+    savedCount: 64,
+    isFollowed: false,
+    caption: "Good vibes, good energy 🌸",
+    video: "https://www.pexels.com/download/video/27102863/",
+    profile: "https://i.pinimg.com/1200x/07/bf/85/07bf8569d483a1d156c5d30e72bf3f2d.jpg",
+    image: ""
+  },
+  {
+    username: "sneha_verma",
+    likeCount: 5680,
+    isLiked: true,
+    commentCount: 342,
+    shareCount: 187,
+    savedCount: 425,
+    isFollowed: true,
+    caption: "Making memories one day at a time 💫",
+    video: "https://www.pexels.com/download/video/25961668/",
+    profile: "https://i.pinimg.com/736x/ca/d6/1a/cad61a4cf69fec5950c6d72687407474.jpg",
+    image: ""
+  },
+  {
+    username: "kavya_malik",
+    likeCount: 3420,
+    isLiked: false,
+    commentCount: 196,
+    shareCount: 113,
+    savedCount: 276,
+    isFollowed: false,
+    caption: "Keep smiling and keep going 🌷",
+    video: "https://www.pexels.com/download/video/28114258/",
+    profile: "https://i.pinimg.com/736x/e4/34/d3/e434d3dcafe8a1c999db5f51bfca6dbf.jpg",
+    image: ""
+  },
+  {
+    username: "isha_creates",
+    likeCount: 780,
+    isLiked: false,
+    commentCount: 39,
+    shareCount: 21,
+    savedCount: 52,
+    isFollowed: true,
+    caption: "Little things make life beautiful ☁️",
+    video: "https://www.pexels.com/download/video/20594251/",
+    profile: "https://i.pinimg.com/736x/6c/99/26/6c9926796333a4aeb7556a5c94f5d79e.jpg",
+    image: ""
+  },
+  {
+    username: "meera_looks",
+    likeCount: 9840,
+    isLiked: true,
+    commentCount: 728,
+    shareCount: 486,
+    savedCount: 812,
+    isFollowed: true,
+    caption: "Main character energy ✨",
+    video: "https://www.pexels.com/download/video/7304445/",
+    profile: "https://i.pinimg.com/736x/a5/87/49/a58749252536efea53c23622d5394775.jpg",
+    image: ""
+  },
+  {
+    username: "shreya_diary",
+    likeCount: 4210,
+    isLiked: false,
+    commentCount: 263,
+    shareCount: 149,
+    savedCount: 341,
+    isFollowed: false,
+    caption: "Happiness looks good on everyone 🌼",
+    video: "https://www.pexels.com/download/video/31223586/",
+    profile: "https://i.pinimg.com/736x/67/0c/62/670c62cf8c3106ef50c2906f8e0092bb.jpg",
+    image: ""
+  },
+  {
+    username: "aditi_vibes",
+    likeCount: 1960,
+    isLiked: true,
+    commentCount: 108,
+    shareCount: 61,
+    savedCount: 132,
+    isFollowed: true,
+    caption: "Collecting moments, not things 💗",
+    video: "https://www.pexels.com/download/video/20594252/",
+    profile: "https://i.pinimg.com/736x/08/a1/79/08a17915460f3d5899fd7790723cce84.jpg",
+    image: ""
+  },
+  {
+    username: "tanvi_world",
+    likeCount: 6750,
+    isLiked: false,
+    commentCount: 451,
+    shareCount: 312,
+    savedCount: 563,
+    isFollowed: false,
+    caption: "Life lately 🌙✨",
+    video: "https://www.pexels.com/download/video/7300378/",
+    profile: "https://i.pinimg.com/736x/28/9b/12/289b1254b2d51b27f4b0bad1b1cdda16.jpg",
+    image: ""
+  }
+];
+var sum = ''
+reels.forEach(function(elem){
+    sum = sum + `<div class="reels">
+              <video autoplay muted loop class="video" src="${elem.video}"></video>
+              <div class="bottom">
+                <div class="user">
+                  <img src="${elem.profile}" alt="user1">
+                  <h4>${elem.username}</h4>
+                  <button>${elem.isFollowed ? 'Unfollow' : 'Follow'}</button>
+                </div>
+                <h3 class="caption">${elem.caption}</h3>
+              </div>
+              <div class="right">
+
+                <div class="like">
+                <h4>${elem.isLiked ? '<i class="ri-heart-3-fill"></i>' : '<i class="ri-heart-3-line"></i>'}</h4>
+                <h6>${elem.likeCount}</h6>
+                </div>
+
+                <div class="comment">
+                <h4><i class="ri-chat-3-line"></i></h4>
+                <h6>${elem.commentCount}</h6>
+                </div>
+
+                <div class="share">
+                <h4><i class="ri-share-line"></i></h4>
+                <h6>${elem.shareCount}</h6>
+                </div>
+
+                <div class="save">
+                <h4><i class="ri-bookmark-line"></i></i></h4>
+                <h6>${elem.savedCount}</h6>
+                </div>
+       </div>`
+
+})
+var allreels = document.querySelector(".allreels")
+
+allreels.innerHTML = sum
+*******************************************************************************************************************************************************************************************************************
